@@ -3,7 +3,7 @@ name: Publish Mock Server to GHCR
 on:
   release:
     types: [published]
-  workflow_dispatch: # Allows you to also trigger this manually from the GitHub UI
+  # workflow_dispatch: # Allows you to also trigger this manually from the GitHub UI
 permissions:
   contents: read
   packages: write
@@ -26,4 +26,4 @@ jobs:
           push: true
           tags: |
             ghcr.io/qasimah-com/mock-server:latest
-          # ghcr.io/qasimah-com/mock-server:${{ github.event.release.tag_name }}
+            ghcr.io/qasimah-com/mock-server:${{ github.event.release.tag_name }}
